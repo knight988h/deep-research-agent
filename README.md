@@ -4,11 +4,36 @@
 
 **零依赖**（纯 Python 标准库），克隆下来就能跑；没有 API Key 也能用 mock 模式跑通全流程。
 
+## 前置要求
+
+- **Python 3.10+**（安装时务必勾选 `Add python.exe to PATH`）
+- 不需要 `pip install` 任何包——整个项目只用标准库
+
+验证环境：
+
+```bash
+python --version
+```
+
+> Windows 提示 `'python' 不是内部或外部命令`：说明没装或没加进 PATH。
+> 注意 Microsoft Store 版 python 是个"应用执行别名"，`where python` 找得到但执行无效，
+> 必须以 `python --version` 能打印出版本为准。
+
 ## 30 秒上手
+
+**Windows 用户**：直接双击
+
+| 文件 | 作用 |
+|---|---|
+| `start.bat` | 命令行跑一次（结果打在窗口里，不开网页） |
+| `web.bat` | **网页界面**，自动打开 http://127.0.0.1:8765 |
+| `share.bat` | 局域网共享，手机同一 WiFi 可访问 |
+
+**命令行**：
 
 ```bash
 # 1. 跑一遍 mock（不需要任何 Key）
-python run.py "2025 年国内大模型 API 价格战对创业公司的影响"
+python run.py --demo
 
 # 2. 要真实效果，填两个 Key 后再跑
 copy .env.example .env
@@ -83,9 +108,15 @@ python run.py --doctor
 
 ## 网页界面
 
+**双击 `web.bat`** 就行，它会启动服务并自动打开浏览器。
+
+或者手动：
+
 ```bash
 python web.py      # → http://127.0.0.1:8765
 ```
+
+> 服务器上跑（没有图形界面）时，加 `OPEN_BROWSER=0` 关掉自动开浏览器。
 
 左边实时滚动执行过程（planner / search / fetch / extract / reflect / write / verify），
 右边出带引用的报告，底部是轮次、证据、来源、token、成本、耗时。

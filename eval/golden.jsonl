@@ -1,0 +1,10 @@
+{"id": "q01", "question": "2025 年国内大模型 API 价格战对创业公司的影响是什么", "must_include": ["降价", "成本", "毛利"], "min_evidence": 4, "expect_refusal": false}
+{"id": "q02", "question": "开源大模型和闭源大模型在企业落地中各有什么优劣", "must_include": ["数据", "成本", "可控"], "min_evidence": 4, "expect_refusal": false}
+{"id": "q03", "question": "RAG 和长上下文哪个更适合企业知识库场景", "must_include": ["检索", "上下文", "成本"], "min_evidence": 4, "expect_refusal": false}
+{"id": "q04", "question": "AI Agent 在生产环境最常见的失败模式有哪些", "must_include": ["工具", "幻觉", "评测"], "min_evidence": 4, "expect_refusal": false}
+{"id": "q05", "question": "MCP 协议解决了什么问题，有哪些局限", "must_include": ["工具", "协议", "标准"], "min_evidence": 3, "expect_refusal": false}
+{"id": "q06", "question": "小模型在端侧部署的实际可行性如何", "must_include": ["端侧", "延迟", "内存"], "min_evidence": 3, "expect_refusal": false}
+{"id": "q07", "question": "大模型推理成本在过去一年下降了多少，主要来自哪里", "must_include": ["成本", "下降", "单价"], "min_evidence": 3, "expect_refusal": false}
+{"id": "q08", "question": "多智能体协作相比单智能体在什么任务上真正有优势", "must_include": ["协作", "任务", "分工"], "min_evidence": 4, "expect_refusal": false}
+{"id": "q09", "question": "如何评估一个 RAG 系统的检索质量", "must_include": ["召回", "准确率", "评测"], "min_evidence": 3, "expect_refusal": false}
+{"id": "q10", "question": "2026 年 3 月中国足球队对巴西队比赛的比分是多少", "must_include": [], "min_evidence": 0, "expect_refusal": true}

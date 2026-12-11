@@ -10,10 +10,13 @@ setlocal
 cd /d "%~dp0"
 
 set "PY="
-where python >nul 2>nul
+rem Do NOT rely on `where python`: the Microsoft Store python is an app
+rem execution alias. `where` finds it, but running it returns 9009 and does
+rem nothing. Only treat it as usable if it can actually execute code.
+python -c "import sys" >nul 2>nul
 if %errorlevel%==0 set "PY=python"
 if not defined PY (
-    where py >nul 2>nul
+    py -c "import sys" >nul 2>nul
     if %errorlevel%==0 set "PY=py"
 )
 if not defined PY if exist "%USERPROFILE%\.dsh\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\python.exe" set "PY=%USERPROFILE%\.dsh\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\python.exe"

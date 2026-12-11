@@ -540,12 +540,29 @@ def main() -> int:
     print(f"研究助手 · {banner}")
 
     suffix = f"/?code={ACCESS_CODE}" if ACCESS_CODE else "/"
-    print(f"本机访问：http://127.0.0.1:{PORT}{suffix}")
+    url = f"http://127.0.0.1:{PORT}{suffix}"
+    print(f"本机访问：{url}")
     if HOST not in ("127.0.0.1", "localhost"):
         print(f"局域网访问：http://{_lan_ip()}:{PORT}{suffix}   ← 发这个给别人")
-        print(f"   （首次需要放行防火墙 8765 端口，见 README）")
+        print("   （首次需要放行防火墙 8765 端口，见 README）")
     print(f"限流：每个 IP 每分钟 {RATE_LIMIT} 次" if RATE_LIMIT > 0 else "限流：关闭")
     print("按 Ctrl+C 停止")
+
+    # 自动开浏览器放在 Python 这边：批处理里做嵌套引号太容易出错。
+    # 想关掉就设环境变量 OPEN_BROWSER=0（比如在服务器上跑）。
+    if os.getenv("OPEN_BROWSER", "1") != "0":
+
+        def _open() -> None:
+            time.sleep(1.2)  # 等端口真正开始 listen
+            try:
+                import webbrowser
+
+                webbrowser.open(url)
+            except Exception:  # noqa: BLE001  无图形环境时静默跳过
+                pass
+
+        threading.Thread(target=_open, daemon=True).start()
+
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
     return 0
 
